@@ -25,19 +25,21 @@ Reservoin::Reservoin(char* n, double w, double l, double d)
 	depth = d;
 }
 
-//double Reservoin::Capacity() const
-//{
-//	return width * length * depth;
-//}
+double Reservoin::Capacity() const
+{
+	return length * width * depth;
+}
+
+
 
 double Reservoin::Square() const
 {
-	return width * length * depth;
+	return width * length;
 }
 
-bool Reservoin::Test(const char* type, const char* type1)
+bool Reservoin::Test(const char* type)
 {
-	if (strcmp(type,type1) == 0)
+	if (strcmp(type,name) == 0)
 	{
 		cout << "Sovpadenie";
 		return true;
@@ -49,11 +51,87 @@ bool Reservoin::Test(const char* type, const char* type1)
 	}
 }
 
+
+bool Reservoin::TestSquare(Reservoin& b)
+{
+	if (strcmp(name, b.name) == 0)
+	{
+		if (Square() == b.Square())
+		{
+			cout << "Sqaure Ravni";
+			return true;
+		}
+		else
+		{
+			cout << "Square Ne Ravno";
+			return false;
+		}
+	}
+	return false;
+}
+
+void Reservoin::Copy(const Reservoin& b)
+{
+	name = new char[strlen(b.name) + 1];
+	strcpy_s(name, strlen(b.name) + 1, b.name);
+	width = b.width;
+	length = b.length;
+	depth = b.depth;
+	cout << "Copy: " << endl;
+	cout << b.name << endl;
+	cout << b.width << endl;
+	cout << b.length << endl;
+	cout << b.depth << endl;
+
+}
+
 void Reservoin::Print()
 {
 	cout << name << endl;
 	cout << "square: " << Square() << endl;
 }
+
+char* Reservoin::GetName()
+{
+	return name;
+}
+
+double Reservoin::GetWidth()
+{
+	return width;
+}
+
+double Reservoin::GetLenght()
+{
+	return length;
+}
+
+double Reservoin::Getdepht()
+{
+	return depth;
+}
+
+void Reservoin::SetName(char* n)
+{
+	name = n;
+}
+
+void Reservoin::SetWidth(double w)
+{
+	width = w;
+}
+
+void Reservoin::SetLenght(double l)
+{
+	length = l;
+}
+
+void Reservoin::SetDepth(double d)
+{
+	depth = d;
+}
+
+
 
 
 
