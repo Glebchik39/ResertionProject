@@ -11,7 +11,7 @@ public:
 	Reservoin(char* n, double w, double l, double d);
 	double Capacity() const;
 	double Square()const;
-	bool Test(const char* type);
+	bool Test(const char* type,const char* type1);
 	bool TestSquare(Reservoin& b);
 	void Copy(const Reservoin& b);
 

@@ -12,5 +12,5 @@ int main()
 	obj1.Copy(obj);
 	obj1.Square();
 	obj1.TestSquare(obj);
-	obj1.Test(obj.GetName());
+	obj1.Test(obj.GetName(),obj1.GetName());
 }

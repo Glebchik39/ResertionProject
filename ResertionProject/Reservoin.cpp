@@ -37,38 +37,39 @@ double Reservoin::Square() const
 	return width * length;
 }
 
-bool Reservoin::Test(const char* type)
+bool Reservoin::Test(const char* type,const char* type1)
 {
-	if (strcmp(type,name) == 0)
+	if (strcmp(type,type1) == 0)
 	{
-		cout << "Sovpadenie";
 		return true;
 	}
 	else
 	{
-		cout << "Ne Sovpadenie";
+		cout << "Tip Ne Sovpadenie\n";
 		return false;
 	}
 }
 
 
+
 bool Reservoin::TestSquare(Reservoin& b)
 {
-	if (strcmp(name, b.name) == 0)
+
+	if (strcmp(name,b.name) == 0)
 	{
-		if (Square() == b.Square())
+		if (b.Square() == Square())
 		{
-			cout << "Sqaure Ravni";
+			cout << "Squar ravni";
 			return true;
 		}
-		else
-		{
-			cout << "Square Ne Ravno";
+		else {
+			cout << "Squar ne ravni";
 			return false;
 		}
-	}
-	return false;
+	}	
+     return false;
 }
+
 
 void Reservoin::Copy(const Reservoin& b)
 {
@@ -88,6 +89,9 @@ void Reservoin::Copy(const Reservoin& b)
 void Reservoin::Print()
 {
 	cout << name << endl;
+	cout << width << endl;
+	cout << length << endl;
+	cout << depth << endl;
 	cout << "square: " << Square() << endl;
 }
 
